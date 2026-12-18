@@ -1,5 +1,9 @@
 # Nocturne Watch: The Amber Archive
 
+[![make.fun · best-stealth-game-20261216-1200](https://make.fun/badge/best-stealth-game-20261216-1200.svg)](https://make.fun/bounty/best-stealth-game-20261216-1200?utm_source=github&utm_medium=readme&utm_campaign=best-stealth-game-20261216-1200)
+[![rank](https://make.fun/badge/best-stealth-game-20261216-1200/adityawirawan002/nocturne-watch/rank.svg)](https://make.fun/bounty/best-stealth-game-20261216-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-stealth-game-20261216-1200)
+[![reward](https://make.fun/badge/best-stealth-game-20261216-1200/adityawirawan002/nocturne-watch/reward.svg)](https://make.fun/bounty/best-stealth-game-20261216-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-stealth-game-20261216-1200)
+
 A top-down moonlit observatory and clockwork museum stealth heist game built with pure static HTML5 Canvas, modern ES modules, and procedural Web Audio — zero external assets, zero network requests, and zero build steps.
 
 ## Play Locally
