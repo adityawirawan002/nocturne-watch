@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nocturne Watch: The Amber Archive</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas" width="1280" height="720" aria-label="Nocturne Watch stealth game playfield"></canvas>
+
+    <header id="hud-top" class="hud-bar" aria-live="polite">
+      <div class="hud-group hud-mission">
+        <span id="hud-mission-index" class="badge badge-gold">I</span>
+        <div class="mission-meta">
+          <span id="hud-mission-name" class="mission-title">The Orrery Gallery</span>
+          <span id="hud-objective" class="mission-sub">Steal the Solar Astrolabe &amp; reach EXIT unseen</span>
+        </div>
+      </div>
+
+      <div class="hud-group hud-status">
+        <div id="hud-stealth-pill" class="pill pill-hidden">
+          <span class="dot"></span>
+          <span id="hud-stealth-label">HIDDEN</span>
+        </div>
+        <div id="hud-alert-pill" class="pill pill-calm">
+          <span class="alert-caption">WATCH</span>
+          <div class="meter-track"><div id="hud-alert-fill" class="meter-fill"></div></div>
+          <span id="hud-alert-text">PATROL</span>
+        </div>
+      </div>
+
+      <div class="hud-group hud-counters">
+        <div class="counter-box">
+          <span class="counter-label">RELICS</span>
+          <span id="hud-relics" class="counter-value">0 / 1</span>
+        </div>
+        <div class="counter-box">
+          <span class="counter-label">CHIMES</span>
+          <span id="hud-chimes" class="counter-value">4</span>
+        </div>
+        <div class="counter-box">
+          <span class="counter-label">TIME</span>
+          <span id="hud-timer" class="counter-value">00:00</span>
+        </div>
+        <div class="counter-box">
+          <span class="counter-label">EXIT</span>
+          <span id="hud-exit-state" class="counter-value exit-locked">LOCKED</span>
+        </div>
+      </div>
+    </header>
+
+    <footer id="hud-bottom" class="hud-footer">
+      <div class="control-strip">
+        <span><kbd>WASD</kbd> Move</span>
+        <span><kbd>SPACE</kbd> Crouch / Hide</span>
+        <span><kbd>SHIFT</kbd> Sprint</span>
+        <span><kbd>CLICK</kbd> Throw Brass Chime</span>
+        <span><kbd>E</kbd> Snuff Lantern / Relic</span>
+        <span><kbd>R</kbd> Retry</span>
+        <span><kbd>1-4</kbd> Missions</span>
+        <span><kbd>M</kbd> Audio</span>
+      </div>
+      <div id="hud-prompt" class="context-prompt" hidden></div>
+    </footer>
+
+    <section id="overlay-title" class="overlay-backdrop" hidden>
+      <div class="title-panel">
+        <div class="title-eyebrow">MOONLIT OBSERVATORY HEIST · 4 HANDCRAFTED MISSIONS</div>
+        <h1 class="game-logo">NOCTURNE WATCH</h1>
+        <div class="game-subtitle">THE AMBER ARCHIVE</div>
+        <p class="title-tagline">
+          Slip through cool indigo shadows, hide behind carved marble plinths, snuff golden lanterns,
+          and lure brass-helmed watchmen with acoustic chimes to escape unseen.
+        </p>
+
+        <div id="mission-grid" class="mission-grid"></div>
+
+        <div class="title-actions">
+          <button id="btn-play" class="btn-primary" type="button">PLAY MISSION I</button>
+          <button id="btn-audio" class="btn-secondary" type="button">AUDIO: ON</button>
+        </div>
+
+        <div class="title-controls-row">
+          <span class="ctrl-chip"><kbd>WASD</kbd> Move</span>
+          <span class="ctrl-chip"><kbd>SPACE</kbd> Shadow Crouch</span>
+          <span class="ctrl-chip"><kbd>SHIFT</kbd> Sprint (Noisy)</span>
+          <span class="ctrl-chip"><kbd>MOUSE CLICK</kbd> Brass Chime Lure</span>
+          <span class="ctrl-chip"><kbd>E</kbd> Snuff / Relight Lantern</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="overlay-complete" class="overlay-backdrop" hidden>
+      <div class="result-panel result-win">
+        <div id="complete-eyebrow" class="result-eyebrow">MISSION CLEARED</div>
+        <h2 id="complete-title" class="result-heading">UNSEEN ESCAPE</h2>
+        <div id="complete-rank" class="rank-badge">GHOST RANK</div>
+        <div id="complete-stats" class="result-stats"></div>
+        <div class="result-actions">
+          <button id="btn-next-mission" class="btn-primary" type="button">NEXT MISSION</button>
+          <button id="btn-replay-win" class="btn-secondary" type="button">REPLAY</button>
+          <button id="btn-menu-win" class="btn-secondary" type="button">MISSIONS</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="overlay-caught" class="overlay-backdrop" hidden>
+      <div class="result-panel result-caught">
+        <div class="result-eyebrow">ALARM SOUNDED</div>
+        <h2 class="result-heading">CAUGHT BY THE WATCH</h2>
+        <p id="caught-reason" class="result-copy">A watchman locked onto you inside their lantern beam. Break line of sight behind cover or snuff a nearby lantern to recover.</p>
+        <div class="result-actions">
+          <button id="btn-retry" class="btn-primary" type="button">RETRY MISSION (R)</button>
+          <button id="btn-menu-caught" class="btn-secondary" type="button">MISSION SELECT</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="overlay-pause" class="overlay-backdrop" hidden>
+      <div class="result-panel">
+        <div class="result-eyebrow">ARCHIVE PAUSED</div>
+        <h2 class="result-heading">NOCTURNE WATCH</h2>
+        <div class="result-actions">
+          <button id="btn-resume" class="btn-primary" type="button">RESUME</button>
+          <button id="btn-pause-retry" class="btn-secondary" type="button">RESTART (R)</button>
+          <button id="btn-pause-menu" class="btn-secondary" type="button">MISSIONS</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
